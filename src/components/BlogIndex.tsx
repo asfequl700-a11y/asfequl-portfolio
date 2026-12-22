@@ -68,7 +68,17 @@ export default function BlogIndex({ top, rest, topics }: { top: Card[]; rest: Ca
               <Meta p={big} author />
             </div>
           </Link>
-          {small.length > 0 && (
+          {small.length === 1 && (
+            <Link className="bl-big bl-big-2" href={`/blog/${small[0].slug}`}>
+              <Pic p={small[0]} />
+              <div className="bl-big-in">
+                {small[0].topic && <span className="bl-mono bl-label">{small[0].topic}</span>}
+                <h2>{small[0].title}</h2>
+                <Meta p={small[0]} author />
+              </div>
+            </Link>
+          )}
+          {small.length > 1 && (
             <div className="bl-side">
               {small.map((p) => (
                 <Link key={p.slug} className="bl-small" href={`/blog/${p.slug}`}>
